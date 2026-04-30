@@ -327,9 +327,8 @@ protected:
   template<typename EntityT, typename StateT>
   void updateEntityData(EntityT *entity, StateT &last_state, const StateT &new_state) {
     if (!entity) return;  // guard against null
-    //LOGD("updateEntityData(%s)", entity->get_object_id().c_str());
     if (new_state != last_state) {
-      LOGD("updateEntityData(%s) publishing...", entity->get_object_id().c_str());
+      LOGD("updateEntityData() publishing...");
       entity->publish_state(new_state);
       last_state = new_state;
     }
@@ -355,7 +354,7 @@ public:
     //set_disabled_by_default(false);
     //set_icon("mdi:timer-off-outline");
     // set_restore_mode(switch_::SWITCH_RESTORE_DISABLED);
-    LOGV("setup(): %s", get_object_id().c_str());
+    LOGV("BypassSwitch::setup()");
   }
   
   void set_schedule(Schedule *_schedule) {
@@ -380,7 +379,7 @@ public:
     //set_disabled_by_default(false);
     //set_icon("mdi:memory");
     //set_restore_mode(switch_::SWITCH_RESTORE_DISABLED);
-    LOGV("setup(): %s", get_object_id().c_str());
+    LOGV("RememberNextSwitch::setup()");
   }
 
   void set_schedule(Schedule *_schedule) {
@@ -404,7 +403,7 @@ public:
   void setup() override {
     //set_disabled_by_default(false);
     //set_icon("mdi:timer-outline");
-    LOGV("setup(): %s", get_object_id().c_str());
+    LOGV("CronNextSensor::setup()");
   }
   
   void set_schedule(Schedule *_schedule) {
@@ -426,7 +425,7 @@ public:
     traits.set_min_length(0);
     traits.set_max_length(CRONTAB_MAX_LEN);
     traits.set_mode(text::TEXT_MODE_TEXT);
-    LOGV("setup(): %s", get_object_id().c_str());
+    LOGV("CrontabText::setup()");
   }
 
   void set_schedule(Schedule *_schedule) {
